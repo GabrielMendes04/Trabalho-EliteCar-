@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCar - Veículos Premium</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variáveis CSS para temas */
+        :root {
+            --bg-primary: #f0f8ff;
+            --bg-secondary: #ffffff;
+            --text-primary: #000000;
+            --text-secondary: #1f1f1f;
+            --nav-bg: #000000;
+            --button-bg: #222;
+            --button-hover: #18e228;
+            --border-color: #ccc;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --nav-bg: #0a0a0a;
+            --button-bg: #444;
+            --button-hover: #18e228;
+            --border-color: #555;
+            
+        }
+
+        
+        body.dark-mode #home p {
+            color: rgb(148, 146, 146);
+            text-align: center;
+             text-shadow: 2px 2px 4px rgba(185, 192, 255, 0.7);
+        }
+
+      
+
+        .like-btn:hover, .comment-btn:hover {
+            background: var(--button-hover);
+            transform: scale(1.05);
+            
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+            font-family: Arial, sans-serif;
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .car-card {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        
+
+        body.dark-mode .navbar {
+            background-color: var(--nav-bg) !important;
+        }
+
+        body.dark-mode #home {
+            background: linear-gradient(135deg, #000f1d 0%, #00203b 100%);
+        }
+
+        body.dark-mode .comment-input {
+            background-color: var(--bg-secondary);
+            color: honeydew);
+            border-color: var(--border-color);
+        }
+        body.dark-mode .form-control,
+        body.dark-mode .form-control:focus {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+          
+
+        body.dark-mode section {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+
+        
+
+        /* Navbar Bootstrap customizada */
+        .navbar {
+            background-color: var(--nav-bg) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white !important;
+            margin-left: 20px;
+        }
+
+        .nav-link {
+            color: white !important;
+            transition: color 0.3s;
+            font-size: 18px;
+            padding: 0.5rem 1rem !important;
+            margin: 0 5px;
+        }
+
+        .nav-link:hover {
+            color: bisque !important;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-right: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: white;
+            color: rgb(0, 0, 0);
+        }
+
+        /* Seção Home */
+        #home {
+            background: linear-gradient(135deg, #ffffff 0%, #5d5f79 100%);
+            color: rgb(6, 0, 97);
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px;
+            
+        }
+
+        #home h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(63, 36, 36, 0.5);
+            animation: fadeInDown 1s;
+              text-align: center;
+        }
+
+        #home p {
+            font-size: 24px;
+            max-width: 700px;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px rgba(0, 26, 255, 0.7);
+           text-align: center;
+            animation: fadeInUp 1s;
+              text-align: center;
+        }
+
+        #home img {
+            max-width: 90%;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 0;
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+
+        section h1 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+
+        section h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ffd900, transparent);
+            border-radius: 2px;
+        }
+
+        section > p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        /* Cards de carros com Bootstrap */
+        .car-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+    
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .car-info p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .car-price {
+            background-color: #0284c7;
+            color: rgb(255, 255, 255);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+              text-align: center;
+        }
+
+        /* Botões de interação */
+        .like-btn, .comment-btn {
+            background: var(--button-bg);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .like-btn:hover, .comment-btn:hover {
+            background: var(--button-hover);
+            transform: scale(1.05);
+        }
+
+        .like-btn.liked {
+            background: #e74c3c;
+        }
+
+        .buy-btn {
+            background: var(--button-bg);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .buy-btn:hover {
+            background: var(--button-hover);
+            transform: scale(1.05);
+        }
+
+        /* Seção de comentários */
+        .comments-section {
+            margin-top: 20px;
+            text-align: left;
+            display: none;
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comments-section.active {
+            display: block;
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .add-comment-btn {
+            background: #3498db;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-comment-btn:hover {
+            background: #2980b9;
+        }
+
+        .comment-item {
+            background: var(--bg-secondary);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+
+        .comment-item strong {
+            color: #3498db;
+        }
+
+        /* Formulário de contato */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form .form-control {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-form .btn-submit {
+            background: var(--button-bg);
+            color: rgb(255, 255, 255);
+            padding: 13px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .contact-form .btn-submit:hover {
+            background: var(--button-hover);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--nav-bg);
+            color: white;
+            padding: 40px 0;
+        }
+
+        footer a {
+            color: rgb(63, 188, 219);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* Responsividade adicional */
+        @media (max-width: 768px) {
+            #home h1 {
+                font-size: 36px;
+            }
+
+            #home p {
+                font-size: 18px;
+            }
+
+            section h1 {
+                font-size: 32px;
+            }
+
+            .navbar-brand {
+                margin-left: 10px;
+            }
+
+            .theme-toggle {
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-car-front-fill"></i> EliteCar
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#compras">Compras</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="bi bi-moon-fill"></i> Modo Escuro
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Home -->
+    <section id="home">
+        <div class="container">
+            <h1>EliteCar</h1>
+            
+            <img src="fundo.png" alt="EliteCar Banner" class="img-fluid">
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre">
+        <div class="container text-center">
+            <h1>Bem-vindo à Empresa EliteCar</h1>
+            <p class="lead">Carros premium e soluções automotivas de excelência para clientes exigentes.</p>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container text-center">
+            <h1>Sobre a EliteCar</h1>
+            <p>A EliteCar é especializada na venda de veículos premium, oferecendo uma experiência única e personalizada para nossos clientes. Com anos de experiência no mercado automotivo, garantimos qualidade, confiabilidade e excelência em cada negociação.</p>
+        </div>
+    </section>
+
+    <section id="video">
+    <div class="container text-center">
+        <h1>Conheça Nossos Veículos</h1>
+        
+        <video controls style="max-width: 900px; width: 100%; border-radius: 15px;">
+            <source src="/video.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
+    <!-- Seção Compras -->
+    <section id="compras">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1>Nossa Frota Premium</h1>
+                <p>Confira nossa seleção exclusiva de veículos premium, cuidadosamente escolhidos para atender aos padrões mais exigentes de qualidade e performance.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Toyota Corolla -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="car-card">
+                        <a href="https://pt.wikipedia.org/wiki/Toyota_Corolla" target="_blank">
+                            <img src="corolla.jpg" alt="Toyota Corolla">
+                        </a>
+                        <div class="car-info">
+                            <h3>Toyota Corolla</h3>
+                            <p>Sedã premium com tecnologia avançada e conforto excepcional.</p>
+                            <div class="car-price">R$ 130.000</div>
+                            <div class="d-flex gap-2 justify-content-center mb-3">
+                                <button class="like-btn" onclick="toggleLike(this)">
+                                    <i class="bi bi-heart-fill"></i> <span class="like-count">0</span>
+                                </button>
+                                <button class="comment-btn" onclick="toggleComments(this)">
+                                    <i class="bi bi-chat-fill"></i> Comentar
+                                </button>
+                            </div>
+                            <div class="comments-section">
+                                <input type="text" class="comment-input form-control" placeholder="Escreva um comentário...">
+                                <button class="add-comment-btn btn btn-sm btn-primary mt-2" onclick="addComment(this)">Adicionar</button>
+                                <div class="comments-list mt-3"></div>
+                            </div>
+                            <button class="buy-btn">
+                                <i class="bi bi-cart-fill"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corolla Cross XR -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="car-card">
+                        <a href="https://media.toyota.com.br/37f83986-8f0e-4e55-92b0-a72ed387c5dc.pdf" target="_blank">
+                            <img src="corollacrossxr-1024x640.jpg" alt="Corolla Cross">
+                        </a>
+                        <div class="car-info">
+                            <h3>Corolla Cross </h3>
+                            <p>SUV compacto ideal para aventuras urbanas e off-road.</p>
+                            <div class="car-price">R$ 150.000</div>
+                            <div class="d-flex gap-2 justify-content-center mb-3">
+                                <button class="like-btn" onclick="toggleLike(this)">
+                                    <i class="bi bi-heart-fill"></i> <span class="like-count">0</span>
+                                </button>
+                                <button class="comment-btn" onclick="toggleComments(this)">
+                                    <i class="bi bi-chat-fill"></i> Comentar
+                                </button>
+                            </div>
+                            <div class="comments-section">
+                                <input type="text" class="comment-input form-control" placeholder="Escreva um comentário...">
+                                <button class="add-comment-btn btn btn-sm btn-primary mt-2" onclick="addComment(this)">Adicionar</button>
+                                <div class="comments-list mt-3"></div>
+                            </div>
+                            <button class="buy-btn">
+                                <i class="bi bi-cart-fill"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chevrolet Onix -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="car-card">
+                        <a href="https://www.chevrolet.com.br/edicao-especial-100-anos/onix" target="_blank">
+                            <img src="onix.jpg" alt="Chevrolet Onix">
+                        </a>
+                        <div class="car-info">
+                            <h3>Chevrolet Onix</h3>
+                            <p>Hatchback moderno com design arrojado e economia exemplar.</p>
+                            <div class="car-price">R$ 90.000</div>
+                            <div class="d-flex gap-2 justify-content-center mb-3">
+                                <button class="like-btn" onclick="toggleLike(this)">
+                                    <i class="bi bi-heart-fill"></i> <span class="like-count">0</span>
+                                </button>
+                                <button class="comment-btn" onclick="toggleComments(this)">
+                                    <i class="bi bi-chat-fill"></i> Comentar
+                                </button>
+                            </div>
+                            <div class="comments-section">
+                                <input type="text" class="comment-input form-control" placeholder="Escreva um comentário...">
+                                <button class="add-comment-btn btn btn-sm btn-primary mt-2" onclick="addComment(this)">Adicionar</button>
+                                <div class="comments-list mt-3"></div>
+                            </div>
+                            <button class="buy-btn">
+                                <i class="bi bi-cart-fill"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Honda City -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="car-card">
+                        <a href="https://www.honda.com.br/automoveis/citysedan" target="_blank">
+                            <img src="honda city.jpg" alt="Honda City">
+                        </a>
+                        <div class="car-info">
+                            <h3>Honda City</h3>
+                            <p>Sedã sofisticado que combina elegância e eficiência.</p>
+                            <div class="car-price">R$ 120.000</div>
+                            <div class="d-flex gap-2 justify-content-center mb-3">
+                                <button class="like-btn" onclick="toggleLike(this)">
+                                    <i class="bi bi-heart-fill"></i> <span class="like-count">0</span>
+                                </button>
+                                <button class="comment-btn" onclick="toggleComments(this)">
+                                    <i class="bi bi-chat-fill"></i> Comentar
+                                </button>
+                            </div>
+                            <div class="comments-section">
+                                <input type="text" class="comment-input form-control" placeholder="Escreva um comentário...">
+                                <button class="add-comment-btn btn btn-sm btn-primary mt-2" onclick="addComment(this)">Adicionar</button>
+                                <div class="comments-list mt-3"></div>
+                            </div>
+                            <button class="buy-btn">
+                                <i class="bi bi-cart-fill"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h1>Entre em Contato</h1>
+            </div>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome:</label>
+                    <input type="text" class="form-control" id="nome" name="nome" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="mensagem" class="form-label">Mensagem:</label>
+                    <textarea class="form-control" id="mensagem" name="mensagem" rows="5"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-send-fill"></i> Enviar
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-3">Siga-nos nas redes sociais:</p>
+                <div class="d-flex justify-content-center gap-4 mb-3">
+                    <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-linkedin fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                </div>
+                <p>&copy; 2025 Empresa EliteCar. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Tema escuro/claro
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerHTML = '<i class="bi bi-sun-fill"></i> Modo Claro';
+            } else {
+                btn.innerHTML = '<i class="bi bi-moon-fill"></i> Modo Escuro';
+            }
+        }
+
+        // Sistema de curtidas
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const countSpan = btn.querySelector('.like-count');
+            let count = parseInt(countSpan.textContent);
+            
+            if (btn.classList.contains('liked')) {
+                count++;
+            } else {
+                count--;
+            }
+            
+            countSpan.textContent = count;
+        }
+
+        // Mostrar/ocultar comentários
+        function toggleComments(btn) {
+            const card = btn.closest('.car-card');
+            const commentsSection = card.querySelector('.comments-section');
+            commentsSection.classList.toggle('active');
+        }
+
+        // Adicionar comentário
+        function addComment(btn) {
+            const commentsSection = btn.closest('.comments-section');
+            const input = commentsSection.querySelector('.comment-input');
+            const commentsList = commentsSection.querySelector('.comments-list');
+            
+            const commentText = input.value.trim();
+            if (commentText === '') {
+                alert('Por favor, escreva um comentário!');
+                return;
+            }
+            
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment-item';
+            commentDiv.innerHTML = `<strong>Visitante:</strong> ${commentText}`;
+            
+            commentsList.appendChild(commentDiv);
+            input.value = '';
+        }
+
+        // Manipular envio do formulário
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            event.target.reset();
+        }
+
+        // Smooth scroll para navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fechar navbar mobile após clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
